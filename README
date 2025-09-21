@@ -1,0 +1,32 @@
+
+Controller
+@ RestController Indica que esta classe é um controlador REST
+@ RequestMapping("/books") Mapeia as requisições para /books
+@GetMapping -> Mapeia requisições GET
+@PostMapping -> Mapeia requisições POST
+@ PutMapping -> Mapeia requisições PUT
+@ DeleteMapping -> Mapeia requisições DELETE
+@ResponseStatus(HttpStatus.CREATED) -> Define o status HTTP da resposta como 201 (Created)
+ResponseEntity -> Permite controlar o status HTTP e o corpo da resposta
+@RequestBody -> Indica que o corpo da requisição deve ser convertido para o objeto Book
+@PathVariable -> Indica que o valor do parâmetro vem da URL
+
+
+
+REPOSITORY
+
+É  a interface que vai gerenciar livros
+jpaRepository,Book, Long> indica que é um repositório de Book
+e que o ID do livro é do tipo Long.
+Métodos como save(), findAll(), findById() já estão ficam disponiveis
+por padrão
+
+
+Service
+
+@Service Indica que esta classe é um serviço, faz a lógica do negócio
+bookRepository.save(book) -> salva e atualiza um livro
+bookRepository.findAll() -> busca todos os livros
+bookRepository.findById(id) -> busca um livro pelo ID
+bookRepository.deleteById(id) -> deleta um livro pelo ID
+
